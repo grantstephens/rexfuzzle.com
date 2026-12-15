@@ -21,7 +21,7 @@
     "entities": "^6.0.1",
     "html-minifier-terser": "^7.2.0",
     "luxon": "^3.7.2",
-    "sharp": "^0.35.4",
+    "sharp": "^0.35.6",
     "subset-font": "^2.7.0"
   }
 }
