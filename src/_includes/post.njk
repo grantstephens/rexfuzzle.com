@@ -42,6 +42,6 @@ ogType: article
     "name": {{ site.author.name | dump | safe }},
     "sameAs": [{{ site.author.mastodonUrl | dump | safe }}]
   }{% if featureImage %},
-  "image": "{{ site.url }}{{ featureImage }}"{% endif %}
+  "image": "{{ site.url }}{% ogImageUrl featureImage %}"{% endif %}
 }
 </script>
