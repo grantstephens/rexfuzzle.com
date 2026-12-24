@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=18"
+    "node": ">=22.15"
   },
   "scripts": {
     "build": "eleventy --input=src --output=_site",
@@ -12,16 +12,16 @@
     "test": "node --test eleventy test"
   },
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.6",
-    "@11ty/eleventy-img": "^7.0.0",
-    "@11ty/eleventy-plugin-rss": "^2.0.4",
+    "@11ty/eleventy": "^3.2.0",
+    "@11ty/eleventy-img": "^7.1.1",
+    "@11ty/eleventy-plugin-rss": "^4.0.1",
     "@ibm/plex-mono": "^2.5.0",
-    "@ibm/plex-sans": "^1.1.0",
+    "@ibm/plex-sans": "^2.0.0",
     "clean-css": "^5.3.3",
-    "entities": "^6.0.1",
+    "entities": "^9.0.0",
     "html-minifier-terser": "^7.2.0",
     "luxon": "^3.7.2",
-    "sharp": "^0.35.4",
-    "subset-font": "^2.7.0"
+    "sharp": "^0.35.6",
+    "subset-font": "^2.10.0"
   }
 }
