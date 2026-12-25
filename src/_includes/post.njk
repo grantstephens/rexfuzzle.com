@@ -26,6 +26,15 @@ ogType: article
     {% if featureImage %}{% set heroBgColor = featureImage | imageDominantColor %}{% image featureImage, title, "(max-width: 680px) 100vw, 620px", true, "img-" + slug, heroBgColor %}{% endif %}
     {{ content | safe }}
   </div>
+  {%- set adjacent = collections.postsOldestFirst | adjacentPosts(slug) %}
+  <nav class="post-nav" aria-label="More posts">
+    {%- if adjacent.older %}
+    <a class="older" href="{{ adjacent.older.url }}" rel="prev" data-umami-event="Post: Older"><span class="k">← Older</span>{{ adjacent.older.data.title }}</a>
+    {%- endif %}
+    {%- if adjacent.newer %}
+    <a class="newer" href="{{ adjacent.newer.url }}" rel="next" data-umami-event="Post: Newer"><span class="k">Newer →</span>{{ adjacent.newer.data.title }}</a>
+    {%- endif %}
+  </nav>
 </article>
 
 {%- set metaDescription = description or (content | firstSentence) %}

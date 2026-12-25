@@ -2,6 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { DateTime } from "luxon";
 import pluginRss from "@11ty/eleventy-plugin-rss";
+import { adjacentPosts } from "./eleventy/adjacent.mjs";
 import { generateImageHtml, generateOgImageUrl, getImageAspectRatio, getImageDominantColor } from "./eleventy/image.mjs";
 import { minifyHtml } from "./eleventy/minify.mjs";
 import { minifyCss } from "./eleventy/css.mjs";
@@ -41,6 +42,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("postNumber", (post, oldestFirst) =>
     oldestFirst.findIndex((p) => p.data.slug === post.data.slug) + 1
   );
+
+  eleventyConfig.addFilter("adjacentPosts", adjacentPosts);
 
   eleventyConfig.setServerOptions({
     showAllHosts: true,
