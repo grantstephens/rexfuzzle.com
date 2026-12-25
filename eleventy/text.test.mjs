@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { firstSentence, readingTime, firstBodyImage, tagOutboundLinks } from "./text.mjs";
+import { firstSentence, readingTime, firstBodyImage, tagOutboundLinks, titleIframes } from "./text.mjs";
 
 test("firstSentence strips HTML and returns just the first sentence", () => {
   const html = "<p>Routes we did together. This is the second sentence.</p>";
@@ -18,6 +18,24 @@ test("firstSentence truncates an overly long first sentence with an ellipsis", (
   const result = firstSentence(html, { maxLength: 40 });
   assert.ok(result.length <= 41, `expected <=41 chars, got ${result.length}`);
   assert.match(result, /…$/);
+});
+
+// The templates escape the result, so entities left in it would show up as text.
+test("firstSentence decodes entities from the rendered HTML", () => {
+  const html = "<p>He said &quot;go&quot; &amp; we went.</p>";
+  assert.equal(firstSentence(html), 'He said "go" & we went.');
+});
+
+test("titleIframes gives untitled embeds an accessible name", () => {
+  assert.equal(
+    titleIframes('<iframe width="200" src="https://www.youtube.com/embed/x"></iframe>'),
+    '<iframe title="Embedded video" width="200" src="https://www.youtube.com/embed/x"></iframe>'
+  );
+});
+
+test("titleIframes keeps an existing title", () => {
+  const html = '<iframe src="https://example.com" title="A map"></iframe>';
+  assert.equal(titleIframes(html), html);
 });
 
 test("readingTime estimates minutes from word count at 200wpm, minimum 1", () => {

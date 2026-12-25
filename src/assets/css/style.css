@@ -214,7 +214,7 @@ html.tab-hidden {
   padding: 14px 14px 0;
 }
 
-.card h3 {
+.card h2 {
   font-size: 15px;
   margin: 6px 14px 14px;
   font-weight: 700;
@@ -341,6 +341,9 @@ html.tab-hidden {
   max-width: 620px;
   margin: 0 auto 0 96px;
   padding: 0 32px 72px 0;
+  /* Long pasted URLs would otherwise run off a phone screen, where .page
+     clips them. */
+  overflow-wrap: break-word;
 }
 
 @media (max-width: 900px) {
@@ -366,7 +369,16 @@ html.tab-hidden {
   overflow: hidden;
 }
 
-.post-body iframe { max-width: 100%; border-top-left-radius: var(--radius); }
+/* Pasted embed codes carry fixed pixel sizes (as small as 200x113). */
+.post-body iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-top-left-radius: var(--radius);
+}
+
+.post-body .kg-embed-card { margin: 8px 0 32px; }
 
 /* tag page */
 

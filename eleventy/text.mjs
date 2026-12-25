@@ -1,6 +1,7 @@
+import { decodeHTML } from "entities";
+
 export function firstSentence(html, { maxLength = 160 } = {}) {
-  const text = html
-    .replace(/<[^>]+>/g, " ")
+  const text = decodeHTML(html.replace(/<[^>]+>/g, " "))
     .replace(/\s+/g, " ")
     .trim();
   const match = text.match(/^.+?[.!?](?=\s|$)/);
@@ -20,6 +21,12 @@ export function readingTime(html, { wordsPerMinute = 200 } = {}) {
 export function firstBodyImage(html) {
   const match = html.match(/<img[^>]*\ssrc="([^"]+)"/);
   return match ? match[1] : null;
+}
+
+// Screen readers announce a frame by its title, and pasted embed codes often
+// arrive without one.
+export function titleIframes(html) {
+  return html.replace(/<iframe(?![^>]*\stitle=)/g, '<iframe title="Embedded video"');
 }
 
 // Tags every off-site link with an analytics event, so "which references

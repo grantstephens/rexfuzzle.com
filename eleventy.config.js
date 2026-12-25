@@ -6,7 +6,7 @@ import { generateImageHtml, generateOgImageUrl, getImageAspectRatio, getImageDom
 import { minifyHtml } from "./eleventy/minify.mjs";
 import { minifyCss } from "./eleventy/css.mjs";
 import { buildSubsetFonts } from "./eleventy/fonts.mjs";
-import { firstSentence, readingTime, firstBodyImage, tagOutboundLinks } from "./eleventy/text.mjs";
+import { firstSentence, readingTime, firstBodyImage, tagOutboundLinks, titleIframes } from "./eleventy/text.mjs";
 import site from "./src/_data/site.js";
 
 export default function (eleventyConfig) {
@@ -144,6 +144,11 @@ export default function (eleventyConfig) {
     return tagOutboundLinks(content, siteHost);
   });
 
+  eleventyConfig.addTransform("iframeTitles", function (content) {
+    if (!this.outputPath || !this.outputPath.endsWith(".html")) return content;
+    return titleIframes(content);
+  });
+
   eleventyConfig.addTransform("minifyHtml", function (content) {
     if (!this.outputPath || !this.outputPath.endsWith(".html")) return content;
     return minifyHtml(content);
@@ -158,7 +163,9 @@ export default function (eleventyConfig) {
     const cssPath = path.join(dir.output, "assets/css/style.css");
     if (!existsSync(cssPath)) return;
     const fontFaceRules = await buildSubsetFonts(dir.output);
-    const raw = readFileSync(cssPath, "utf8");
+    // Read the source, not the copy in the output: a build that reuses an
+    // output directory would otherwise stack another set of @font-face rules.
+    const raw = readFileSync("src/assets/css/style.css", "utf8");
     writeFileSync(cssPath, minifyCss(fontFaceRules + raw));
   });
 }

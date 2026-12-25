@@ -36,7 +36,7 @@ if (fs.existsSync(postPath)) {
 const date = new Date().toISOString().replace(/\.\d{3}Z$/, ".000Z");
 
 const frontmatter = `---
-title: ${title}
+title: ${JSON.stringify(title)}
 slug: ${slug}
 date: ${date}
 tags: []
