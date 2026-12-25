@@ -5,6 +5,7 @@ import pluginRss from "@11ty/eleventy-plugin-rss";
 import { generateImageHtml, generateOgImageUrl, getImageAspectRatio, getImageDominantColor } from "./eleventy/image.mjs";
 import { minifyHtml } from "./eleventy/minify.mjs";
 import { minifyCss } from "./eleventy/css.mjs";
+import { feedContent } from "./eleventy/feed.mjs";
 import { buildSubsetFonts } from "./eleventy/fonts.mjs";
 import { firstSentence, readingTime, firstBodyImage, tagOutboundLinks } from "./eleventy/text.mjs";
 import site from "./src/_data/site.js";
@@ -21,6 +22,17 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("firstSentence", (html) => firstSentence(html || ""));
   eleventyConfig.addFilter("readingTime", (html) => readingTime(html || ""));
   eleventyConfig.addFilter("firstBodyImage", (html) => firstBodyImage(html || ""));
+
+  eleventyConfig.addAsyncFilter("feedContent", (content, featureImage, title) =>
+    feedContent(
+      eleventyConfig.directories.input,
+      eleventyConfig.directories.output,
+      site.url,
+      content,
+      featureImage,
+      title
+    )
+  );
 
   // Which post (by slug) will render the first image on a card grid -
   // used to eager-load just that one image instead of every card image.
