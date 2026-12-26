@@ -34,7 +34,7 @@ ogType: article
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": {{ title | dump | safe }},
-  "description": {{ metaDescription | dump | safe }},
+  "description": {{ metaDescription | dump | replace("<", "\\u003c") | safe }},
   "datePublished": "{{ date | htmlDateString }}",
   "url": "{{ site.url }}{{ page.url }}",
   "author": {

@@ -6,6 +6,8 @@ pagination:
 permalink: "/tags/{{ tag | slugify }}/index.html"
 layout: base.njk
 title: "{{ tag }}"
+eleventyComputed:
+  description: "Posts tagged {{ tag }} on {{ site.title }}."
 ---
 {%- set taggedPosts = collections.posts | postsByTag(tag) %}
 <div class="tag-head">
@@ -40,12 +42,12 @@ title: "{{ tag }}"
     {%- else %}
     {%- set num = post | postNumber(collections.postsOldestFirst) %}
     <div class="card-area">
-      <div class="num-wrap"><div class="num-fill">{{ num }}</div><div class="num-mask">{{ num }}</div></div>
+      <div class="num-wrap" aria-hidden="true"><div class="num-fill">{{ num }}</div><div class="num-mask">{{ num }}</div></div>
       <p class="sentence">{{ post.data.description or (post.templateContent | firstSentence) }}</p>
     </div>
     {%- endif %}
     <div class="eyebrow accent-text">{{ tag | upper }}</div>
-    <h3>{{ post.data.title }}</h3>
+    <h2>{{ post.data.title }}</h2>
   </a>
 {%- endfor %}
 </div>

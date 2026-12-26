@@ -2,10 +2,15 @@
 permalink: /_redirects
 eleventyExcludeFromCollections: true
 ---
+{#- The old blog's URLs end in a slash, but links without one are common and
+    redirect rules match exactly. #}
 {%- for post in collections.posts %}
 /{{ post.data.slug }}/ {{ post.url }} 301
+/{{ post.data.slug }} {{ post.url }} 301
 {%- endfor %}
 {%- for tag in collections.tagList %}
 /tag/{{ tag | slugify }}/ /tags/{{ tag | slugify }}/ 301
+/tag/{{ tag | slugify }} /tags/{{ tag | slugify }}/ 301
 {%- endfor %}
 /rss/ /feed/feed.xml 301
+/rss /feed/feed.xml 301
