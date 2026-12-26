@@ -9,7 +9,7 @@
     "build": "eleventy --input=src --output=_site",
     "serve": "eleventy --input=src --output=_site --serve",
     "new-post": "node scripts/new-post.mjs",
-    "test": "node --test eleventy test"
+    "test": "node --test eleventy/*.test.mjs test/*.test.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.6",
