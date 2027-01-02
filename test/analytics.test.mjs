@@ -21,13 +21,15 @@ function run(prerendering) {
   return { added, activate: () => activate() };
 }
 
-test("a normal page view loads the tracker straight away", () => {
-  assert.equal(run(false).added.length, 1);
+const hosts = (page) => page.added.map((script) => new URL(script.src).host);
+
+test("a normal page view loads the tracker and the bot check straight away", () => {
+  assert.deepEqual(hosts(run(false)), ["a7s.hub13.xyz", "detomate.hub13.xyz"]);
 });
 
-test("a prerendered page loads the tracker only once it is shown", () => {
+test("a prerendered page loads them only once it is shown", () => {
   const page = run(true);
   assert.equal(page.added.length, 0);
   page.activate();
-  assert.equal(page.added.length, 1);
+  assert.deepEqual(hosts(page), ["a7s.hub13.xyz", "detomate.hub13.xyz"]);
 });
